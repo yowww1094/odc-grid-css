@@ -1,57 +1,60 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atelier 2 : CSS Grid Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
 </head>
-<body>
+<body  class="font-sans bg-white text-gray-700 p-0 m-0">
 
-    <div class="dashboard-grid">
+<div class="h-screen grid grid-cols-[240px_1fr_300px] grid-rows-[60px_1fr_50px] [grid-template-areas:'header_header_header'_'sidebar_main_notifications'_'sidebar_footer_footer'] gap-1">
 
-        <header class="top-bar">
+
+<header class="[grid-area:header] bg-gray-900 text-white flex items-center px-5 font-bold text-lg h-[60px] rounded-bl-lg rounded-br-lg">
             📊 Admin Dashboard
         </header>
 
-        <nav class="side-menu">
-            <h3>Menu</h3>
-            <ul>
-                <li>🏠 Accueil</li>
-                <li>📦 Produits</li>
-                <li>👥 Clients</li>
-                <li>⚙️ Paramètres</li>
+<nav class="[grid-area:sidebar] bg-gray-800 text-white p-5 rounded-lg">
+            <h3 class="text-white opacity-90 mb-3 text-base ">Menu</h3>
+            <ul class="p-0 list-none">
+                <li class="py-1 px-3 mb-2 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-gray-700">🏠 Accueil</li>
+                <li class="py-1 px-3 mb-2 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-gray-700">📦 Produits</li>
+                <li class="py-1 px-3 mb-2 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-gray-700">👥 Clients</li>
+                <li class="py-1 px-3 mb-2 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-gray-700">⚙️ Paramètres</li>
             </ul>
         </nav>
 
-        <main class="main-stats">
-            <h3>Statistiques Principales</h3>
-            <p>Ici se trouve le graphique des ventes...</p>
+<main class="[grid-area:main] p-5 rounded-lg bg-white">
+            <h3 class="mb-3">Statistiques Principales</h3>
+            <p >Ici se trouve le graphique des ventes...</p>
 
-            <div class="blue">
+<div class="h-40 mt-3 rounded-md flex items-center justify-center font-bold text-xs bg-sky-100 text-sky-400">
                 [Graphique Ventes]
             </div>
 
-            <div class="green">
+<div class="h-40 mt-3 rounded-md flex items-center justify-center font-bold text-xs  bg-[#f0fdf4] text-[#7bc89a]">
                 [Graphique Visiteurs]
             </div>
         </main>
 
-        <aside class="notifications">
-            <h3>🔔 Notifications</h3>
+<aside class="[grid-area:notifications] bg-[#ececec] rounded-lg px-3">
+            <h3 class="mb-3.75">🔔 Notifications</h3>
 
-            <div>
+<div class="bg-[#f9fafb] p-3 mb-3 rounded-lg text-sm">
                 <strong>Jean D.</strong> a passé commande.
-                <div>Il y a 2 min</div>
+                <div class="text-xs text-[#6b7280] mt-1 ">Il y a 2 min</div>
             </div>
 
-            <div>
+            <div class="bg-[#f9fafb] p-3 mb-2.5 rounded-1.5 text-sm">
                 <strong>Stock faible</strong> sur "Iphone 15".
-                <div>Il y a 10 min</div>
+                <div class="text-xs text-[#6b7280] mt-1">Il y a 10 min</div>
             </div>
         </aside>
 
-        <footer class="footer">
+<footer class="[grid-area:footer] flex items-center justify-end text-sm bg-white rounded-lg px-4 text-gray-500">
             © 2024 Mon Entreprise
         </footer>
 
@@ -60,4 +63,4 @@
 </body>
 </html>
 
-
+ 
